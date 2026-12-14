@@ -1,4 +1,5 @@
-from app.services.ai_engine import model
+
+from app.services.ai_engine import generate_content
 
 
 def evaluate_answer(question, answer):
@@ -36,27 +37,26 @@ Suggestions:
 """
 
     try:
-        response = model.generate_content(prompt)
+        response = generate_content(prompt)
 
         return {
-            "evaluation": response.text
+            "evaluation": response
         }
 
     except Exception as e:
+        print(f"Evaluation Error: {e}")
+
         return {
-            "evaluation": f"""
-Score: 7/10
+            "evaluation": """
+Score: N/A
 
 Strengths:
-- Answer is relevant.
+- Evaluation could not be completed.
 
 Weaknesses:
-- Could not perform AI evaluation.
+- AI service is temporarily unavailable.
 
 Suggestions:
-- Add more details and examples.
-
-Error:
-{str(e)}
+- Please try again later.
 """
         }

@@ -1,44 +1,61 @@
+
 import os
-import google.generativeai as genai
+from google import genai
 
-# Configure Gemini
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
-# Gemini model
-model = genai.GenerativeModel("gemini-2.0-flash")
+def generate_content(prompt):
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    if not api_key:
+        raise ValueError("GEMINI_API_KEY is not configured")
+
+    client = genai.Client(api_key=api_key)
+
+    response = client.models.generate_content(
+        model=MODEL_NAME,
+        contents=prompt
+    )
+
+    if not response.text:
+        raise ValueError("Gemini returned an empty response")
+
+    return response.text
 
 
 def generate_questions(resume_text):
 
+    fallback_questions = [
+        "Tell me about yourself.",
+        "Walk me through your resume.",
+        "What was your most challenging project?",
+        "Which technologies are you most comfortable with?",
+        "Explain a technical problem you solved recently.",
+        "How do you handle tight deadlines?",
+        "What are your strengths and weaknesses?",
+        "Why should we hire you?"
+    ]
+
     prompt = f"""
-Generate 8 interview questions based on the following resume.
+Generate exactly 8 interview questions based on this resume.
+
+Return only the questions, one per line.
 
 Resume:
 {resume_text}
 """
 
     try:
-        response = model.generate_content(prompt)
+        response = generate_content(prompt)
 
         questions = [
-            q.strip()
-            for q in response.text.split("\n")
-            if q.strip()
+            line.strip()
+            for line in response.splitlines()
+            if line.strip()
         ]
 
-        return questions
+        return questions if questions else fallback_questions
 
     except Exception as e:
         print(f"Gemini Error: {e}")
-
-        # Fallback questions
-        return [
-            "Tell me about yourself.",
-            "Walk me through your resume.",
-            "What was the most challenging project you worked on?",
-            "What technologies are you most comfortable with?",
-            "Explain a technical problem you solved recently.",
-            "How do you handle tight deadlines?",
-            "What are your strengths and weaknesses?",
-            "Why should we hire you for this role?"
-        ]
+        return fallback_questions
