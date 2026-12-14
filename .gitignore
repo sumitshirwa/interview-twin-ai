@@ -1,23 +1,14 @@
+
 # =========================
-# Environment variables
+# Environment Variables & Secrets
 # =========================
-.env
-.env.*
-!.env.example
-.venv/
-venv/
-node_modules/
-__pycache__/
 .env
 .env.*
 !.env.example
 *.local
-.env
-.env.*
-!.env.example
-backend/.env
+
 # =========================
-# Node / Frontend
+# Node.js / Frontend
 # =========================
 node_modules/
 dist/
@@ -39,16 +30,14 @@ lerna-debug.log*
 __pycache__/
 *.py[cod]
 *.pyo
-
-# Virtual environments
-venv/
-.venv/
-env/
-
-# Python packaging
 *.egg-info/
 build/
 *.egg
+
+# Virtual Environments
+.venv/
+venv/
+env/
 
 # =========================
 # Logs
@@ -64,16 +53,18 @@ logs/
 .idea/
 
 # =========================
-# OS
+# Operating System
 # =========================
 .DS_Store
 Thumbs.db
 
 # =========================
-# Wrangler / Cloudflare
+# Cloudflare
 # =========================
 .wrangler/
 .dev.vars
 
-# Uploaded resume files
+# =========================
+# Uploaded Files
+# =========================
 backend/uploads/
